@@ -26,7 +26,7 @@
 
 ## Different files. One place to bring them together.
 
-Folio combines PDFs, Word documents, slide decks, text, Markdown, and images in a focused workspace. It pairs an Aceternity upload experience with real conversion progress, an arranger with document previews, and a choice of downloadable formats. Fine paper grain, a soft header color wash, and a prismatic footer button add texture while keeping the work area clear.
+Folio combines PDFs, Word documents, slide decks, text, Markdown, and images in a focused workspace. It pairs an Aceternity upload experience with real conversion progress, an arranger with document previews, and a choice of downloadable formats. Fine paper grain, an interactive dot field, and a prismatic footer button add character while keeping the work area clear. Hover or click the dots to send a ripple through them; they settle when you leave.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/workspace-dark.png" />

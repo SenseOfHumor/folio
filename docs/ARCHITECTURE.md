@@ -18,6 +18,7 @@ flowchart LR
 | `src/app/page.tsx` | Queue state, output selection, progress and download lifecycle |
 | `src/components/file-manager.tsx` | Native modal, dnd-kit sorting, drag overlay, snap cues, keyboard controls |
 | `src/components/file-preview.tsx` | Lazy local PDF/image previews and Office/text excerpts |
+| `src/components/ripple-field.tsx` | Bounded canvas spring/ripple interaction with reduced-motion and visibility handling |
 | `src/components/theme-toggle.tsx` | Persistent preference, initialized before hydration in the root layout |
 | `src/components/site-footer.tsx` | Large upload CTA |
 | `src/lib/formats.ts` | Input allowlist, byte/count limits, display helpers |

@@ -39,9 +39,9 @@ body{position:relative}body::before{position:absolute}
 
 
 @media(max-width:760px){.output-preview{min-height:155px;gap:12px;padding:14px 20px}.output-preview .preview-sheet{width:74px;height:96px;transform:rotate(-5deg)}.output-preview.ready .preview-sheet{transform:none}}
-/* A soft pigment field: no object silhouette, frame, text, or additional controls. */
-.header-color-wash{position:absolute;right:-2px;top:42px;width:350px;height:210px;pointer-events:none;transform:rotate(-9deg);isolation:isolate;mask-image:radial-gradient(ellipse at center,#000 12%,rgba(0,0,0,.88) 30%,rgba(0,0,0,.36) 49%,transparent 69%)}.wash-pigment{position:absolute;inset:0;background:radial-gradient(ellipse at 76% 29%,#e9bfa7 0%,#e2b9bc66 34%,transparent 65%),radial-gradient(ellipse at 25% 70%,#5477d5 0%,#8994dcb3 30%,transparent 68%),linear-gradient(130deg,#7897df,#b5a4cf 52%,#e4c8af);opacity:.8}.wash-grain{position:absolute;inset:0;background:url('/grain.svg') repeat;mix-blend-mode:soft-light;opacity:.4}[data-theme="dark"] .wash-pigment{opacity:.67}[data-theme="dark"] .wash-grain{opacity:.35}
-@media(min-width:1500px){.header-color-wash{top:62px}}
-@media(max-width:1050px){.header-color-wash{width:280px;height:185px;right:0;top:44px}}
-@media(max-width:900px){.header-color-wash{width:220px;height:150px;right:0;top:55px;opacity:.7}}
-@media(max-width:760px){.header-color-wash{display:none}}
+/* A compact spring-driven dot field, with no idle animation. */
+.ripple-field{position:absolute;right:0;top:40px;width:360px;padding:0;border:0;border-radius:12px;background:transparent;color:var(--muted);touch-action:manipulation;cursor:crosshair;text-align:right;isolation:isolate}.ripple-field canvas{display:block;width:100%;height:auto;aspect-ratio:300/168}
+@media(min-width:1500px){.ripple-field{top:74px}}
+@media(max-width:1050px){.ripple-field{width:280px;top:48px}}
+@media(max-width:900px){.ripple-field{width:230px;top:54px}}
+@media(max-width:760px){.ripple-field{display:none}}

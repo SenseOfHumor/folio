@@ -45,3 +45,5 @@ next-env.d.ts
 !.env.example
 
 /public/pdf.worker.min.mjs
+
+/.impeccable/review/

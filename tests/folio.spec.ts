@@ -326,3 +326,24 @@ test('export status clears the preview in both themes and at phone widths',async
     }
   }
 });
+
+test('the larger dot field responds to pointer and keyboard without a visible caption',async({page})=>{
+  await openWorkspace(page);
+  const field=page.getByRole('button',{name:'Play a ripple through the dots'});
+  await expect(field).toBeVisible();
+  await expect(field).toHaveText('');
+  expect((await field.boundingBox())!.width).toBe(360);
+  const canvas=field.locator('canvas');
+  await expect.poll(()=>canvas.evaluate(e=>{const node=e as HTMLCanvasElement;return node.getContext('2d')!.getImageData(0,0,node.width,node.height).data.some(value=>value>0);})).toBe(true);
+  const before=await canvas.evaluate(e=>(e as HTMLCanvasElement).toDataURL());
+  await field.hover();
+  await expect.poll(()=>canvas.evaluate(e=>(e as HTMLCanvasElement).toDataURL())).not.toBe(before);
+  await page.mouse.move(20,20);
+  await field.focus();
+  await page.keyboard.press('Enter');
+  await expect(field).toBeFocused();
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await field.click();
+  await expect(page.getByRole('button',{name:'Browse files'})).toBeEnabled();
+  await page.screenshot({path:'test-results/dots-reduced-motion.png',fullPage:true,animations:'disabled'});
+});
