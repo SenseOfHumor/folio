@@ -1,7 +1,12 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { PDFDocument, StandardFonts } from 'pdf-lib';
 import path from 'node:path';
 import fs from 'node:fs/promises';
+
+async function openWorkspace(page:Page) {
+  await page.goto('/');
+  await expect(page.getByRole('button',{name:'Browse files'})).toBeEnabled();
+}
 
 async function pdf(text:string) {
   const document = await PDFDocument.create();
@@ -46,7 +51,7 @@ test('API validates empty submissions, unsupported formats, and cross-origin req
 });
 
 test('upload, reorder, remove and download work in the browser',async({page})=>{
-  await page.goto('/');
+  await openWorkspace(page);
   await expect(page.getByRole('heading',{name:'Different files. One beautiful PDF.'})).toBeVisible();
   await expect(page.getByRole('button',{name:'Combine into PDF'})).toBeDisabled();
   await page.screenshot({path:'test-results/desktop.png',fullPage:true,animations:'disabled'});
@@ -85,7 +90,7 @@ test('upload, reorder, remove and download work in the browser',async({page})=>{
 
 test('mobile layout fits and help can be opened with a keyboard',async({page})=>{
   await page.setViewportSize({width:375,height:812});
-  await page.goto('/');
+  await openWorkspace(page);
   await page.getByRole('button',{name:'How it works'}).focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading',{name:'A few files. Three simple steps.'})).toBeVisible();
@@ -97,7 +102,7 @@ test('mobile layout fits and help can be opened with a keyboard',async({page})=>
 });
 
 test('drag-and-drop accepts files and a failed conversion can be retried',async({page})=>{
-  await page.goto('/');
+  await openWorkspace(page);
   // A synthetic drop is not replayed by React during hydration; wait for a working control.
   await page.getByRole('button',{name:'How it works'}).click();
   await expect(page.locator('#how-it-works')).toBeVisible();
@@ -123,7 +128,7 @@ test('drag-and-drop accepts files and a failed conversion can be retried',async(
 
 test('theme follows the system, persists a manual choice, and footer CTA uploads files',async({page})=>{
   await page.emulateMedia({colorScheme:'dark'});
-  await page.goto('/');
+  await openWorkspace(page);
   await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
   await page.getByRole('button',{name:'Switch to light mode'}).click();
   await page.reload();
@@ -137,7 +142,7 @@ test('theme follows the system, persists a manual choice, and footer CTA uploads
 });
 
 test('20 files stay compact and previews, focus, scrolling and mobile arrangement work',async({page})=>{
-  await page.goto('/');
+  await openWorkspace(page);
   const before=await page.locator('.workspace').evaluate(element=>element.getBoundingClientRect().height);
   await page.getByLabel('Upload documents').setInputFiles([
     {name:'cover.pdf',mimeType:'application/pdf',buffer:await pdf('COVER PREVIEW')},
@@ -216,7 +221,7 @@ test('conversion progress disables changes during upload and reaches 100 only fo
     const header=JSON.stringify({type:'progress',completed:1,total:1,filename:'progress.pdf',phase:'merging'})+'\n'+JSON.stringify({type:'result',name:'combined.pdf',pages:1,size:bytes.length})+'\n';
     await route.fulfill({contentType:'application/x-folio-stream',body:Buffer.concat([Buffer.from(header),bytes])});
   });
-  await page.goto('/');
+  await openWorkspace(page);
   await page.getByLabel('Upload documents').setInputFiles({name:'progress.pdf',mimeType:'application/pdf',buffer:bytes});
   await page.getByRole('button',{name:'Combine into PDF'}).click();
   await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuetext','Uploading documents');
@@ -263,7 +268,7 @@ test('non-PDF stream carries the right download type and image-only pages are ex
 });
 
 test('output selection updates controls, downloads Word and clears stale results',async({page})=>{
-  await page.goto('/');
+  await openWorkspace(page);
   await page.getByLabel('Upload documents').setInputFiles({name:'source.pdf',mimeType:'application/pdf',buffer:await pdf('WORD DOWNLOAD')});
   await page.getByLabel('Output format').selectOption('docx');
   await expect(page.locator('.filename-input')).toContainText('.docx');
@@ -278,7 +283,7 @@ test('output selection updates controls, downloads Word and clears stale results
 });
 
 test('dragging shows a floating preview, placeholder and destination cue before dropping',async({page})=>{
-  await page.goto('/');
+  await openWorkspace(page);
   await page.getByLabel('Upload documents').setInputFiles([
     {name:'first.txt',mimeType:'text/plain',buffer:Buffer.from('FIRST')},
     {name:'second.txt',mimeType:'text/plain',buffer:Buffer.from('SECOND')},

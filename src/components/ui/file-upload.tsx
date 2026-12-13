@@ -1,14 +1,19 @@
 'use client';
 // Adapted from Aceternity UI's File Upload (Manu Arora).
 // https://ui.aceternity.com/components/file-upload
+import { useSyncExternalStore } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useDropzone } from 'react-dropzone';
 import { IconArrowUp, IconFileText, IconPlus } from '@tabler/icons-react';
 import { ACCEPT } from '@/lib/formats';
 
+const subscribeReady=()=>()=>{};
+
 export function FileUpload({onChange,disabled}:{onChange:(files:File[])=>void;disabled:boolean}) {
   const reduced = useReducedMotion();
-  const {getRootProps,getInputProps,isDragActive,open} = useDropzone({onDrop:onChange,multiple:true,disabled,noClick:true,noKeyboard:true});
+  const hydrated=useSyncExternalStore(subscribeReady,()=>true,()=>false);
+  const unavailable=disabled||!hydrated;
+  const {getRootProps,getInputProps,isDragActive,open} = useDropzone({onDrop:onChange,multiple:true,disabled:unavailable,noClick:true,noKeyboard:true});
   return <div {...getRootProps()}><motion.div className={`drop-zone ${isDragActive?'drag-active':''}`} whileHover={reduced ? undefined : 'hover'} animate={isDragActive ? 'hover' : 'rest'}>
     <input {...getInputProps()} accept={ACCEPT} aria-label="Upload documents" />
     <div className="paper-scene" aria-hidden="true">
@@ -20,7 +25,7 @@ export function FileUpload({onChange,disabled}:{onChange:(files:File[])=>void;di
     <h2>{isDragActive?'Drop them right here':'Good things come together.'}</h2>
     <p>Drag & drop your documents here</p>
     <div className="or-line"><span/>or<span/></div>
-    <button className="primary browse" onClick={open} disabled={disabled}><IconPlus size={18}/> Browse files</button>
+    <button className="primary browse" onClick={open} disabled={unavailable}><IconPlus size={18}/> Browse files</button>
     <small>Up to 20 files · 25 MB each · 100 MB total</small>
   </motion.div></div>;
 }
