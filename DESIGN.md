@@ -1,0 +1,12 @@
+# Design system
+Folio is a document workbench for use at a desk in normal daylight. Light cool-white surfaces, deep blue ink, and cobalt primary actions make files and controls easy to read.
+Typography: Geist, with a compact medium-weight wordmark and generously spaced display copy. Secondary text retains accessible contrast.
+Layout: slim navigation, spacious heading, main upload workspace beside an output summary. On phones the output summary follows the upload workspace. Uploaded files appear as a compact count and filename summary; the full list lives in a scrollable native dialog with local thumbnails and ordering controls. Borders define surfaces; shadows are reserved for floating document sheets.
+Aceternity File Upload supplies the spring-animated upload treatment, adapted for multiple files, accessible keyboard input, external queue state, and reduced motion. Functional file controls remain static and predictable.
+
+Themes: retain the light palette and add neutral black and charcoal surfaces with pale blue actions and readable secondary text. Start from system preference, persist explicit user choice, and apply before hydration.
+Progress: use server-reported completed documents plus final assembly, with an indeterminate upload stage and 100% only after all PDF bytes arrive.
+Footer: a full-width deep blue region (charcoal in dark mode) with a large two-line “Bring it all together.” upload CTA, circular arrow control, restrained supporting navigation, and brand signature. It adapts to both themes and phone widths.
+
+Export controls: compact preview, format selector, explicit format semantics, filename and progress. The input region stretches to match the output panel on desktop. Non-PDF outputs extract text and disclose layout/OCR limits.
+Arranger feedback: dnd-kit handle sorting, floating preview, dashed placeholder, destination line and animated neighbor displacement. Respect reduced motion.

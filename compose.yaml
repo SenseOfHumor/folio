@@ -1,0 +1,28 @@
+services:
+  converter:
+    image: gotenberg/gotenberg:8
+    ports:
+      - "127.0.0.1:3001:3000"
+    command:
+      - "gotenberg"
+      - "--api-timeout=120s"
+      - "--chromium-deny-list=^https?://"
+      - "--libreoffice-disable-routes=false"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 2g
+
+  app:
+    profiles: [app]
+    build: .
+    ports:
+      - "127.0.0.1:${FOLIO_PORT:-3210}:3000"
+    environment:
+      GOTENBERG_URL: http://converter:3000
+    depends_on:
+      - converter
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 2g

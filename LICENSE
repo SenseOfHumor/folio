@@ -1,0 +1,100 @@
+FOLIO PERSONAL USE SOURCE-AVAILABLE LICENSE
+Version 1.0 — December 2026
+SPDX-License-Identifier: LicenseRef-Folio-Personal-Use-1.0
+
+Copyright (c) 2026 SWAPNIL (SenseOfHumor) and respective contributors.
+All rights reserved except as expressly granted below.
+
+1. SCOPE AND OWNERSHIP
+
+This license applies to the original Folio source code, documentation, and
+original visual assets in this repository (the "Software"), to the extent
+protected by applicable law. Each copyright holder retains ownership of their
+work. Third-party materials are excluded and remain governed by their own
+licenses and notices. No ownership is transferred by viewing, downloading,
+forking, using, or contributing to the Software.
+
+2. FREE PERSONAL USE
+
+Subject to this license, you may view, download, copy, run, study, and privately
+modify the Software without charge solely for your own private, personal,
+non-commercial purposes. You may self-host a private instance for yourself and
+members of your household, without fees, advertising, sponsorship, or other
+commercial benefit. Retain this license and all copyright, attribution, and
+third-party notices in your copies and modifications.
+
+"Non-commercial" here excludes use in a business, employment, client work,
+consulting, revenue-generating activity, or a product or service offered to
+others. Free-of-charge use is not necessarily non-commercial. An organization,
+including a nonprofit, needs separate permission for organizational use.
+
+3. CONTRIBUTIONS AND LIMITED FORKING
+
+You may make a repository-hosting-service fork solely to exercise the personal
+use rights above or to prepare and submit contributions to the official Folio
+repository. Such a fork must preserve this license, clearly identify itself as
+an unofficial fork, and must not be presented as a separately distributed
+product, release, hosted service, template, or component library. Rights already
+granted by the hosting service's applicable terms are not withdrawn here.
+
+You may submit original changes, documentation, tests, and other contributions
+to the official project. By intentionally submitting a contribution for
+inclusion, you represent that you have authority to license it and grant the
+project maintainer, SWAPNIL (SenseOfHumor), a perpetual, worldwide,
+non-exclusive, royalty-free, irrevocable copyright license to use, reproduce,
+modify, publicly display, distribute, and sublicense the contribution as part
+of Folio and its derivatives, including under future or commercial licensing
+terms. You retain copyright in your contribution. This grant does not license
+unrelated work or transfer ownership. Identify all third-party material and
+its applicable license before submission. Do not submit work you cannot license.
+
+4. RESTRICTIONS AND RESERVED RIGHTS
+
+Except for the express grants in this license or rights you have under
+applicable law or binding third-party terms, you may not:
+
+(a) use the Software for commercial or organizational purposes;
+(b) sell, rent, sublicense, relicense, publish, or redistribute the Software,
+    modified or unmodified, except for the limited contribution forks above;
+(c) offer the Software or a derivative as a public hosted service, paid or free;
+(d) incorporate the Software into another distributed product, SaaS offering,
+    theme, template, SDK, or component library;
+(e) remove copyright, license, provenance, or attribution notices, or falsely
+    claim authorship, official affiliation, or endorsement.
+
+Contact the maintainer through https://github.com/SenseOfHumor for separate
+written permission. Permission for one use does not authorize other uses.
+All rights not expressly granted are reserved. No trademark or patent license
+is granted. This license is source-available and is not an OSI-approved
+open-source license.
+
+5. USER DOCUMENTS AND OUTPUTS
+
+This license does not claim rights in uploaded documents or converted output
+merely because the Software processed them. Users remain responsible for their
+rights to the content they upload and share. This section does not authorize
+commercial use of the Software contrary to section 4.
+
+6. IDEAS AND STATUTORY RIGHTS
+
+This license covers protected expression in the Software. It does not purport
+to create copyright in an idea, fact, general functionality, or independently
+developed implementation. Nothing in this license removes rights or exceptions
+that cannot lawfully be restricted, or overrides third-party licenses.
+
+7. TERMINATION
+
+The permissions in this license terminate automatically if you breach its
+conditions. After termination, cease use and delete copies you are not otherwise
+entitled to retain. Termination does not cancel the contribution grant already
+made under section 3 or waive remedies available under applicable law.
+
+8. DISCLAIMER OF WARRANTY AND LIMITATION OF LIABILITY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE, ACCURACY, NON-INFRINGEMENT, OR UNINTERRUPTED OPERATION. TO THE MAXIMUM
+EXTENT PERMITTED BY LAW, NO COPYRIGHT HOLDER OR CONTRIBUTOR IS LIABLE FOR ANY
+CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT, OR OTHERWISE,
+ARISING FROM THE SOFTWARE OR ITS USE. TERMS INVALID UNDER APPLICABLE LAW DO NOT
+INVALIDATE THE REMAINDER TO THE EXTENT IT CAN OPERATE LAWFULLY.
