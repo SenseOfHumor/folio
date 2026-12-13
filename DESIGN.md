@@ -11,6 +11,8 @@ Footer: a full-width deep blue region (charcoal in dark mode) with a large two-l
 Export controls: compact preview, format selector, explicit format semantics, filename and progress. The input region stretches to match the output panel on desktop. Non-PDF outputs extract text and disclose layout/OCR limits.
 Arranger feedback: dnd-kit handle sorting, floating preview, dashed placeholder, destination line and animated neighbor displacement. Respect reduced motion.
 
-Material accents: static, fine monochrome paper grain across the page; a muted blue/lilac grainy gradient seal inside the footer arrow. The headline area stays clear. These are decorative, non-interactive and do not cover controls.
+Material accents: static, fine monochrome paper grain across the page; a muted blue/lilac grainy gradient seal inside the footer arrow. The headline typography stays clear; a soft grainy color wash occupies the open space to its right. These are decorative, non-interactive and do not cover controls.
 
 User refinement: remove the decorative hero ring; preserve the footer gradient button and page grain. Avoid unrelated floating objects beside the headline.
+
+Export preview alignment: document art and status use normal column flow with a fixed gap and independent centering at desktop and phone widths. No absolute positioning for the status. Export format selection remains only in the output panel.

@@ -8,6 +8,7 @@ import { ThemeToggle } from '@/components/theme-toggle';
 import { SiteFooter } from '@/components/site-footer';
 import { readConversionStream, type ConversionProgress } from '@/lib/conversion/progress';
 import { FileUpload } from '@/components/ui/file-upload';
+import { GrainGradient } from '@/components/grain-gradient';
 import { OUTPUTS, type OutputFormat } from '@/lib/outputs';
 import { ACCEPT, formatSize, validateFiles } from '@/lib/formats';
 type Entry = {id:string;file:File};
@@ -49,7 +50,7 @@ export default function Home() {
   return <MotionConfig reducedMotion="user"><div className="app-shell">
     <header className="header"><Link href="/" className="brand" aria-label="Folio home"><span className="brand-mark"><IconLayersIntersect size={24} stroke={1.7}/></span>folio<span className="brand-dot">.</span></Link><nav aria-label="Main navigation"><a className="nav-active" href="#workspace">Combine files</a><button onClick={()=>setHelp(!help)} aria-expanded={help} aria-controls="how-it-works">How it works <IconChevronDown size={14}/></button></nav><span className="header-note"><IconLock size={14}/> No account needed</span><ThemeToggle/></header>
     <main>
-      <section className="intro"><h1>Different files.<br/>One <span>beautiful PDF.</span></h1><p>Bring your documents together, in just a few clicks.<br className="desktop-break"/> Drop them in, arrange them, and choose your output format.</p><div className="intro-detail"><span className="tiny-dot"/> Less file juggling. More getting things done.</div></section>
+      <section className="intro"><h1>Different files.<br/>One <span>beautiful PDF.</span></h1><p>Bring your documents together, in just a few clicks.<br className="desktop-break"/> Drop them in, arrange them, and choose your output format.</p><GrainGradient variant="wash"/></section>
       <AnimatePresence>{help&&<motion.section id="how-it-works" className="help" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}}><div><h2>A few files. Three simple steps.</h2><ol><li><strong>Add your documents.</strong> Mix PDFs, Office files, text, and images.</li><li><strong>Choose the order.</strong> Drag files or use the arrow buttons.</li><li><strong>Combine and download.</strong> Your files become one PDF.</li></ol><p>Files are processed on this server and its conversion service. Folio doesn’t keep an upload history; temporary conversion files are removed after processing.</p></div></motion.section>}</AnimatePresence>
       <section className="workspace" id="workspace" aria-label="Combine documents workspace">
         <div className="input-panel"><div className="panel-top"><h2>Your documents <span className="count">{files.length.toString().padStart(2,'0')}</span></h2>{files.length>0?<button className="text-button" disabled={busy} onClick={()=>{setFiles([]);clearResult();}}>Clear all</button>:<span className="panel-hint">A little of everything is welcome</span>}</div>

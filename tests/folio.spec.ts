@@ -304,3 +304,25 @@ test('dragging shows a floating preview, placeholder and destination cue before 
   await expect(page.locator('.manager-list .file-info strong').nth(1)).toHaveText('first.txt');
   await expect(page.locator('.drag-ghost')).toHaveCount(0);
 });
+
+test('export status clears the preview in both themes and at phone widths',async({page})=>{
+  await openWorkspace(page);
+  await page.getByLabel('Output format',{exact:true}).selectOption('md');
+  await page.getByLabel('Upload documents').setInputFiles({name:'alignment.pdf',mimeType:'application/pdf',buffer:await pdf('ALIGNMENT CHECK')});
+  await page.getByRole('button',{name:'Combine into MD'}).click();
+  await expect(page.getByRole('link',{name:'Download MD'})).toBeVisible();
+  for(const theme of ['light','dark']) {
+    if(theme==='dark')await page.getByRole('button',{name:'Switch to dark mode'}).click();
+    for(const width of [1280,375]) {
+      await page.setViewportSize({width,height:900});
+      const sheet=(await page.locator('.output-preview .preview-sheet').boundingBox())!;
+      const label=(await page.locator('.output-preview .preview-label').boundingBox())!;
+      const stage=(await page.locator('.output-preview').boundingBox())!;
+      expect(label.y-(sheet.y+sheet.height)).toBeGreaterThanOrEqual(10);
+      expect(Math.abs(label.x+label.width/2-(stage.x+stage.width/2))).toBeLessThan(2);
+      expect(label.y+label.height).toBeLessThan(stage.y+stage.height);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+      await page.screenshot({path:`test-results/export-alignment-${theme}-${width}.png`,animations:'disabled'});
+    }
+  }
+});
